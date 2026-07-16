@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-01-27",
+    "cow_id": "Cow-1",
+    "activity": "Walking",
+    "health": "Healthy"
+  },
+  {
+    "date": "2026-01-27",
+    "cow_id": "Cow-2",
+    "activity": "Walking",
+    "health": "Healthy"
+  },
+  {
+    "date": "2026-01-27",
+    "cow_id": "Cow-1",
+    "activity": "Resting",
+    "health": "Healthy"
+  },
+  {
+    "date": "2026-01-27",
+    "cow_id": "Cow-2",
+    "activity": "Walking",
+    "health": "Healthy"
+  },
+  {
+    "date": "2026-01-27",
+    "cow_id": "Cow-3",
+    "activity": "Walking",
+    "health": "Healthy"
+  }
+]

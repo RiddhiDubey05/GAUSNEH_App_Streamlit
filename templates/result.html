@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #f1f8e9, #ffffff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #33691e;
+            margin-bottom: 20px;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+        }
+        .card h2 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        ul { list-style: none; padding: 0; }
+        li { margin: 8px 0; font-size: 15px; }
+        .healthy { color: green; font-weight: bold; }
+        .warning { color: #d84315; font-weight: bold; }
+        .button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .button:hover { background-color: #388e3c; }
+    </style>
+</head>
+<body>
+    <h1>Prediction Dashboard</h1>
+    
+    <div class="cards">
+        <div class="card">
+            <h2>Breed</h2>
+            <p>{{ breed }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Breed-Specific Risks</h2>
+            <ul>
+                {% for risk in risks %}
+                    <li class="warning">{{ risk }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Care Recommendations</h2>
+            <ul>
+                {% for item in care %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Skin Status</h2>
+            {% if skin_status == 'Healthy' %}
+                <p class="healthy">{{ skin_status }}</p>
+            {% else %}
+                <p class="warning">{{ skin_status }}</p>
+            {% endif %}
+        </div>
+
+        {% if milk_status %}
+        <div class="card">
+            <h2>Milk Health</h2>
+            {% if milk_status == 'Healthy' %}
+                <p class="healthy">{{ milk_status }}</p>
+            {% else %}
+                <p class="warning">{{ milk_status }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <a href="/" class="button">Check Another Cow</a>
+</body>
+</html>
